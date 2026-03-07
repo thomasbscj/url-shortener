@@ -26,7 +26,7 @@ func NewShortUrl(target string)(string, error) {
 	if err != nil {
 		return "", errors.New("400")
 	}
-        hash := strconv.FormatUint(xxhash.Sum64String(target), 10)
+        hash := generateHash(target)
         url, err := persistentRepository.Create(
 		Url{Target: target, Shortened: hash})
         if err != nil {
@@ -43,7 +43,11 @@ func RedirectToOriginalFromHash(hash string)(string, error) {
 	url, err := cache.GetFromCache[Url](hash)
 	if err != nil {
 		url, err = persistentRepository.Get(hash)
-		go cache.SetCache(hash, url)
 	}
+        go cache.SetCache(hash, url)
 	return url.Target, err
+}
+
+func generateHash(value string) string{
+        return strconv.FormatUint(xxhash.Sum64String(value), 10)
 }

@@ -18,7 +18,7 @@ var (
 )
 
 func main() {
-	r := gin.Default()
+	r := gin.New()
 
 	r.POST("/url", func(ctx *gin.Context) {
                 toCreateUrl := url.UrlDto{}

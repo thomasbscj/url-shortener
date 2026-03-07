@@ -32,6 +32,7 @@ func InitRepository(){
                 log.Panic("Could not open database")
                 panic(1)
         }
+	log.Print("Database is ready \n")
 }
 
 func GetDatabase() *gorm.DB {

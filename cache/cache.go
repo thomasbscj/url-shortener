@@ -27,6 +27,7 @@ func InitRedis(){
 	}
 	rdb = redis.NewClient(&redis.Options{
 		Addr: REDIS_ADDR,
+		PoolSize: 1000,
 		Password: "",   
 		DB: 0,                  
 	})
@@ -36,6 +37,7 @@ func InitRedis(){
 	}else{
 		log.Print("Cache ready")
 	}
+	
 }
 
 func GetFromCache[T any](key string)(out T, err error) {
@@ -47,12 +49,21 @@ func GetFromCache[T any](key string)(out T, err error) {
 	return out, err
 }
 
-func SetCache[T any](key string, value T)(err error) {
+func GetFromCacheOpt[T any](key string,f func([]byte)T )(out T, err error) {
+	val, err := rdb.Get(ctx, key).Bytes()
+	if err != nil {
+		return out, err
+	}
+	out = f(val)
+	return out, nil
+}
+
+func SetCache[T any](key string, value T){
 	encoded, err := encode(value)
 	if err != nil {
 		return
 	}
-	return rdb.Set(ctx, key, encoded, time.Minute*time.Duration(EXPMIN)).Err()
+	rdb.Set(ctx, key, encoded, time.Minute*time.Duration(EXPMIN))
 }
 
 func encode[T any](value T)(out []byte, err error) {
@@ -62,7 +73,6 @@ func encode[T any](value T)(out []byte, err error) {
 }
 
 func decode[T any](binary []byte)(out T, err error) {
-	buf:= bytes.NewBuffer(binary)
-	err = gob.NewDecoder(buf).Decode(&out)
+	err = gob.NewDecoder(bytes.NewBuffer(binary)).Decode(&out)
 	return
 }

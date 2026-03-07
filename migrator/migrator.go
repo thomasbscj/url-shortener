@@ -17,7 +17,7 @@ func Migrate(){
 	migrate := os.Getenv("MIGRATE_Y_N")
 	if migrate == "Y" || migrate =="y" {
 		repo.GetDatabase().AutoMigrate(url.Url{})
-		log.Print("Success in Migration \n\n")
-	}else { log.Print("Did not migrate \n\n") }
+		log.Print("Success in Migration \n")
+	}else { log.Print("Did not migrate \n") }
 	
 }
