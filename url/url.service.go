@@ -2,12 +2,15 @@ package url
 
 import (
 	"errors"
+	"fmt"
 	"net/url"
 	"strconv"
 
 	"github.com/cespare/xxhash"
 	"github.com/thomasbscj/shortener/adapter"
+	"github.com/thomasbscj/shortener/cache"
 	"github.com/thomasbscj/shortener/repo"
+	"gorm.io/gorm"
 )
 
 var persistentRepository adapter.Repository[Url]
@@ -23,16 +26,24 @@ func NewShortUrl(target string)(string, error) {
 	if err != nil {
 		return "", errors.New("400")
 	}
-        hash := xxhash.Sum64String(target)
+        hash := strconv.FormatUint(xxhash.Sum64String(target), 10)
         url, err := persistentRepository.Create(
-		Url{Target: target, Shortened: strconv.FormatUint(hash, 10)})
+		Url{Target: target, Shortened: hash})
         if err != nil {
+		if errors.Is(err, gorm.ErrDuplicatedKey) {
+                        return hash, nil
+                }
+                fmt.Printf("error: %#v\n", err)
                 return "", err
         }
 	return url.Shortened, nil
 }
 
 func RedirectToOriginalFromHash(hash string)(string, error) {
-	url, err := persistentRepository.Get(hash)
+	url, err := cache.GetFromCache[Url](hash)
+	if err != nil {
+		url, err = persistentRepository.Get(hash)
+		go cache.SetCache(hash, url)
+	}
 	return url.Target, err
 }

@@ -6,6 +6,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
+	"github.com/thomasbscj/shortener/cache"
 	"github.com/thomasbscj/shortener/migrator"
 	"github.com/thomasbscj/shortener/repo"
 	"github.com/thomasbscj/shortener/url"
@@ -67,4 +68,5 @@ func init() {
         repo.InitRepository()
         migrator.Migrate()
         url.InitURL()
+				cache.InitRedis()
 }

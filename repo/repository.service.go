@@ -24,6 +24,7 @@ func InitRepository(){
 	        NowFunc: func() time.Time {
 	                return time.Now().UTC()
 	        },
+					TranslateError: true,
 	        QueryFields:            true,
 	        SkipDefaultTransaction: true,
 	})
