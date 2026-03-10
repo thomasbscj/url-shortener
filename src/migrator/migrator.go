@@ -5,8 +5,8 @@ import (
 	"os"
 
 	"github.com/joho/godotenv"
-	"github.com/thomasbscj/shortener/repo"
-	"github.com/thomasbscj/shortener/url"
+	"github.com/thomasbscj/shortener/src/repo"
+	"github.com/thomasbscj/shortener/src/url"
 )
 
 func Migrate(){

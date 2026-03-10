@@ -7,9 +7,9 @@ import (
 	"strconv"
 
 	"github.com/cespare/xxhash"
-	"github.com/thomasbscj/shortener/adapter"
-	"github.com/thomasbscj/shortener/cache"
-	"github.com/thomasbscj/shortener/repo"
+	"github.com/thomasbscj/shortener/src/adapter"
+	"github.com/thomasbscj/shortener/src/cache"
+	"github.com/thomasbscj/shortener/src/repo"
 	"gorm.io/gorm"
 )
 
@@ -44,7 +44,6 @@ func RedirectToOriginalFromHash(hash string)(string, error) {
 	if err != nil {
 		url, err = persistentRepository.Get(hash)
 	}
-        go cache.SetCache(hash, url)
 	return url.Target, err
 }
 

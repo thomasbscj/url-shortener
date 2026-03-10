@@ -46,6 +46,7 @@ func GetFromCache[T any](key string)(out T, err error) {
 		return out, err
 	}
 	out, err = decode[T](val)
+	go rdb.Expire(ctx, key, time.Minute*time.Duration(EXPMIN))
 	return out, err
 }
 

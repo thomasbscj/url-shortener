@@ -6,10 +6,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
-	"github.com/thomasbscj/shortener/cache"
-	"github.com/thomasbscj/shortener/migrator"
-	"github.com/thomasbscj/shortener/repo"
-	"github.com/thomasbscj/shortener/url"
+	"github.com/thomasbscj/shortener/src/cache"
+	"github.com/thomasbscj/shortener/src/migrator"
+	"github.com/thomasbscj/shortener/src/repo"
+	"github.com/thomasbscj/shortener/src/url"
 	"gorm.io/gorm"
 )
 
