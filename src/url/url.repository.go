@@ -6,7 +6,6 @@ type urlPersistentRepository struct {
 	db *gorm.DB
 }
 
-
 func NewUrlPersistentRepository(db *gorm.DB) *urlPersistentRepository {
 	return &urlPersistentRepository{db: db}
 }

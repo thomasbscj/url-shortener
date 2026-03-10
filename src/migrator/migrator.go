@@ -9,15 +9,17 @@ import (
 	"github.com/thomasbscj/shortener/src/url"
 )
 
-func Migrate(){
+func Migrate() {
 	err := godotenv.Load(".env")
 	if err != nil {
 		log.Print("Could not load .env in module migrator")
 	}
 	migrate := os.Getenv("MIGRATE_Y_N")
-	if migrate == "Y" || migrate =="y" {
+	if migrate == "Y" || migrate == "y" {
 		repo.GetDatabase().AutoMigrate(url.Url{})
 		log.Print("Success in Migration \n")
-	}else { log.Print("Did not migrate \n") }
-	
+	} else {
+		log.Print("Did not migrate \n")
+	}
+
 }

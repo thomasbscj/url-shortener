@@ -15,31 +15,30 @@ import (
 
 var persistentRepository adapter.Repository[Url]
 
-
-func InitURL(){
+func InitURL() {
 	persistentRepository = NewUrlPersistentRepository(repo.GetDatabase())
-        //persistentRepository = NewUrlMockRepository()
+	//persistentRepository = NewUrlMockRepository()
 }
 
-func NewShortUrl(target string)(string, error) {
+func NewShortUrl(target string) (string, error) {
 	_, err := url.ParseRequestURI(target)
 	if err != nil {
 		return "", errors.New("400")
 	}
-        hash := generateHash(target)
-        url, err := persistentRepository.Create(
+	hash := generateHash(target)
+	url, err := persistentRepository.Create(
 		Url{Target: target, Shortened: hash})
-        if err != nil {
+	if err != nil {
 		if errors.Is(err, gorm.ErrDuplicatedKey) {
-                        return hash, nil
-                }
-                fmt.Printf("error: %#v\n", err)
-                return "", err
-        }
+			return hash, nil
+		}
+		fmt.Printf("error: %#v\n", err)
+		return "", err
+	}
 	return url.Shortened, nil
 }
 
-func RedirectToOriginalFromHash(hash string)(string, error) {
+func RedirectToOriginalFromHash(hash string) (string, error) {
 	url, err := cache.GetFromCache[Url](hash)
 	if err != nil {
 		url, err = persistentRepository.Get(hash)
@@ -47,6 +46,6 @@ func RedirectToOriginalFromHash(hash string)(string, error) {
 	return url.Target, err
 }
 
-func generateHash(value string) string{
-        return strconv.FormatUint(xxhash.Sum64String(value), 10)
+func generateHash(value string) string {
+	return strconv.FormatUint(xxhash.Sum64String(value), 10)
 }

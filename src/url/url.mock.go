@@ -4,7 +4,6 @@ package url
 // 	mockTable map[string]Url
 // }
 
-
 // func NewUrlMockRepository() urlMockRepository {
 // 	return urlMockRepository{mockTable: make(map[string]Url)}
 // }

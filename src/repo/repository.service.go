@@ -13,28 +13,28 @@ import (
 
 var db *gorm.DB
 
-func InitRepository(){
+func InitRepository() {
 	err := godotenv.Load(".env")
 	if err != nil {
 		log.Print("Could not load .env in module repository")
 	}
-        dburl := os.Getenv("DB_URL")
+	dburl := os.Getenv("DB_URL")
 	db, err = gorm.Open(postgres.Open(dburl), &gorm.Config{
-	        NamingStrategy: schema.NamingStrategy{},
-	        NowFunc: func() time.Time {
-	                return time.Now().UTC()
-	        },
-					TranslateError: true,
-	        QueryFields:            true,
-	        SkipDefaultTransaction: true,
+		NamingStrategy: schema.NamingStrategy{},
+		NowFunc: func() time.Time {
+			return time.Now().UTC()
+		},
+		TranslateError:         true,
+		QueryFields:            true,
+		SkipDefaultTransaction: true,
 	})
-        if err != nil {
-                log.Panic("Could not open database")
-                panic(1)
-        }
+	if err != nil {
+		log.Panic("Could not open database")
+		panic(1)
+	}
 	log.Print("Database is ready \n")
 }
 
 func GetDatabase() *gorm.DB {
-        return db
+	return db
 }
