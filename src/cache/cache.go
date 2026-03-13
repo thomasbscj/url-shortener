@@ -49,12 +49,12 @@ func GetFromCache[T any](key string) (out T, err error) {
 	return out, err
 }
 
-func GetFromCacheOpt[T any](key string, f func([]byte) T) (out T, err error) {
+func GetFromCacheOpt[T any](key string, decode func([]byte) T) (out T, err error) {
 	val, err := rdb.Get(ctx, key).Bytes()
 	if err != nil {
 		return out, err
 	}
-	out = f(val)
+	out = decode(val)
 	return out, nil
 }
 

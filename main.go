@@ -21,6 +21,8 @@ func main() {
 	r := gin.New()
 
 	r.POST("/url", func(ctx *gin.Context) {
+		var httpcode int
+                defer func(){ctx.Status(httpcode)}()
 		toCreateUrl := url.UrlDto{}
 		err := ctx.ShouldBindJSON(&toCreateUrl)
 		if err != nil {
@@ -29,14 +31,15 @@ func main() {
 		hash, err := url.NewShortUrl(toCreateUrl.Target)
 		if err != nil {
 			if err.Error() == "400" {
-				ctx.Status(400)
+				httpcode = 400
 				return
 			}
-			ctx.Status(500)
+			httpcode = 500
 			return
 		}
 		urlHash := "/" + hash
-		ctx.JSON(201, gin.H{"url": urlHash})
+                httpcode = 201
+		ctx.JSON(httpcode,gin.H{"url": urlHash})
 	})
 
 	r.GET("/:ourl", func(ctx *gin.Context) {
@@ -53,6 +56,7 @@ func main() {
 		}
 		ctx.Redirect(302, target)
 	})
+        
 	err := r.Run(":" + PORT)
 	if err != nil {
 		log.Fatal("could not start webserver")
