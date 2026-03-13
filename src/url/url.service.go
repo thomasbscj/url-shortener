@@ -9,15 +9,15 @@ import (
 	"github.com/cespare/xxhash"
 	"github.com/thomasbscj/shortener/src/adapter"
 	"github.com/thomasbscj/shortener/src/cache"
-	"github.com/thomasbscj/shortener/src/repo"
+	_ "github.com/thomasbscj/shortener/src/repo"
 	"gorm.io/gorm"
 )
 
 var persistentRepository adapter.Repository[Url]
 
 func InitURL() {
-	persistentRepository = NewUrlPersistentRepository(repo.GetDatabase())
-	//persistentRepository = NewUrlMockRepository()
+	//persistentRepository = NewUrlPersistentRepository(repo.GetDatabase())
+	persistentRepository = NewUrlMockRepository()
 }
 
 func NewShortUrl(target string) (string, error) {

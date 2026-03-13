@@ -29,8 +29,7 @@ func InitRepository() {
 		SkipDefaultTransaction: true,
 	})
 	if err != nil {
-		log.Panic("Could not open database")
-		panic(1)
+		log.Print("Could not open database")
 	}
 	log.Print("Database is ready \n")
 }
